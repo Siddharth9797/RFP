@@ -207,8 +207,28 @@ Requirements:
         file_path = self.create_sample_rfp_file()
         
         # Test with .txt file first (should fail due to validation)
+        if str(file_path).endswith('.txt'):
+            with open(file_path, 'rb') as f:
+                files = {'file': ('sample_rfp.txt', f, 'text/plain')}
+                form_data = {
+                    'title': 'Web Application Development RFP',
+                    'organization': 'TechCorp Industries',
+                    'deadline': '2025-12-31'
+                }
+                
+                success, response = self.run_test(
+                    "RFP Upload (TXT - should fail)",
+                    "POST",
+                    "rfp/upload",
+                    400,  # Expecting failure for .txt files
+                    data=form_data,
+                    files=files
+                )
+            return False  # Can't proceed without valid file
+        
+        # Test with DOCX file
         with open(file_path, 'rb') as f:
-            files = {'file': ('sample_rfp.txt', f, 'text/plain')}
+            files = {'file': ('sample_rfp.docx', f, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
             form_data = {
                 'title': 'Web Application Development RFP',
                 'organization': 'TechCorp Industries',
@@ -216,30 +236,7 @@ Requirements:
             }
             
             success, response = self.run_test(
-                "RFP Upload (TXT - should fail)",
-                "POST",
-                "rfp/upload",
-                400,  # Expecting failure for .txt files
-                data=form_data,
-                files=files
-            )
-        
-        # Now create a .pdf file (rename the same content)
-        pdf_path = Path("/tmp/sample_rfp.pdf")
-        with open(file_path, 'rb') as src, open(pdf_path, 'wb') as dst:
-            dst.write(src.read())
-        
-        # Test with .pdf file (should work, but might fail parsing)
-        with open(pdf_path, 'rb') as f:
-            files = {'file': ('sample_rfp.pdf', f, 'application/pdf')}
-            form_data = {
-                'title': 'Web Application Development RFP',
-                'organization': 'TechCorp Industries',
-                'deadline': '2025-12-31'
-            }
-            
-            success, response = self.run_test(
-                "RFP Upload (PDF)",
+                "RFP Upload (DOCX)",
                 "POST",
                 "rfp/upload",
                 200,
