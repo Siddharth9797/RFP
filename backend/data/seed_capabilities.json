@@ -1,0 +1,62 @@
+[
+  {
+    "capability_name": "Web Application Development",
+    "description": "Full-stack web development using modern frameworks (React, Vue, Angular, Node.js, Python)",
+    "experience_years": 8
+  },
+  {
+    "capability_name": "Cloud Infrastructure",
+    "description": "AWS, Azure, and GCP cloud architecture, deployment, and management",
+    "experience_years": 6
+  },
+  {
+    "capability_name": "AI/Machine Learning",
+    "description": "Machine learning models, NLP, computer vision, and AI integration",
+    "experience_years": 5
+  },
+  {
+    "capability_name": "Database Design",
+    "description": "Relational (PostgreSQL, MySQL) and NoSQL (MongoDB, Redis) database architecture",
+    "experience_years": 7
+  },
+  {
+    "capability_name": "Mobile Development",
+    "description": "iOS and Android native and cross-platform mobile applications",
+    "experience_years": 5
+  },
+  {
+    "capability_name": "API Development",
+    "description": "RESTful and GraphQL API design, development, and integration",
+    "experience_years": 7
+  },
+  {
+    "capability_name": "DevOps & CI/CD",
+    "description": "Automated deployment pipelines, containerization (Docker, Kubernetes), monitoring",
+    "experience_years": 6
+  },
+  {
+    "capability_name": "Security & Compliance",
+    "description": "Application security, data protection, GDPR, HIPAA compliance",
+    "experience_years": 5
+  },
+  {
+    "capability_name": "UI/UX Design",
+    "description": "User interface design, user experience research, prototyping",
+    "experience_years": 6
+  },
+  {
+    "capability_name": "Data Analytics",
+    "description": "Business intelligence, data visualization, reporting dashboards",
+    "experience_years": 4
+  },
+  {
+    "capability_name": "Blockchain Development",
+    "description": "Smart contracts, DApp development, Web3 integration",
+    "experience_years": 3
+  },
+  {
+    "capability_name": "E-commerce Solutions",
+    "description": "Online store development, payment integration, inventory management",
+    "experience_years": 7
+  }
+]
