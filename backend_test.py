@@ -143,7 +143,40 @@ class RFPPlatformTester:
 
     def create_sample_rfp_file(self):
         """Create a sample RFP file for testing"""
-        content = """Request for Proposal: Web Application Development
+        try:
+            from docx import Document
+            
+            # Create a proper DOCX file
+            doc = Document()
+            doc.add_heading('Request for Proposal: Web Application Development', 0)
+            doc.add_paragraph('Organization: TechCorp Industries')
+            doc.add_paragraph('Deadline: 2025-12-31')
+            doc.add_paragraph('')
+            doc.add_heading('Requirements:', level=1)
+            
+            requirements = [
+                "Develop a full-stack web application",
+                "Must support 10,000 concurrent users", 
+                "Cloud infrastructure required",
+                "Budget: $500,000",
+                "GDPR compliance mandatory",
+                "Mobile responsive design required",
+                "API integration capabilities",
+                "Real-time data processing",
+                "Multi-language support",
+                "Advanced security features"
+            ]
+            
+            for i, req in enumerate(requirements, 1):
+                doc.add_paragraph(f"{i}. {req}")
+            
+            file_path = Path("/tmp/sample_rfp.docx")
+            doc.save(file_path)
+            return file_path
+            
+        except ImportError:
+            # Fallback to text file if docx not available
+            content = """Request for Proposal: Web Application Development
 Organization: TechCorp Industries
 Deadline: 2025-12-31
 
@@ -158,11 +191,11 @@ Requirements:
 8. Real-time data processing
 9. Multi-language support
 10. Advanced security features"""
-        
-        file_path = Path("/tmp/sample_rfp.txt")
-        with open(file_path, 'w') as f:
-            f.write(content)
-        return file_path
+            
+            file_path = Path("/tmp/sample_rfp.txt")
+            with open(file_path, 'w') as f:
+                f.write(content)
+            return file_path
 
     def test_rfp_upload(self):
         """Test RFP file upload"""
